@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.1"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                                 https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd">
+
+    <!--
+        RESOURCE_LOCAL = gestionamos las transacciones manualmente (no hay servidor Jakarta EE aquí,
+        es una aplicación standalone que arranca con Endpoint.publish())
+    -->
+    <persistence-unit name="SoapTrainingPU" transaction-type="RESOURCE_LOCAL">
+
+        <!-- Hibernate como proveedor JPA -->
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- Entidad JPA del proyecto -->
+        <class>com.rgb.soap.model.Tire</class>
+
+        <properties>
+            <!-- Conexión JDBC a la misma BD que usa el training-app-web -->
+            <property name="jakarta.persistence.jdbc.driver"   value="org.postgresql.Driver"/>
+            <property name="jakarta.persistence.jdbc.url"      value="jdbc:postgresql://localhost:5432/testdb"/>
+            <property name="jakarta.persistence.jdbc.user"     value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password" value="CHANGE_ME"/>
+
+            <!-- Hibernate crea la tabla si no existe (create = borra y recrea, update = solo crea si no hay) -->
+            <property name="hibernate.hbm2ddl.auto"            value="update"/>
+
+            <!-- Mostrar el SQL generado en consola (útil para depuración) -->
+            <property name="hibernate.show_sql"                value="true"/>
+            <property name="hibernate.format_sql"              value="true"/>
+
+            <!-- Dialecto PostgreSQL para Hibernate -->
+            <property name="hibernate.dialect"                 value="org.hibernate.dialect.PostgreSQLDialect"/>
+        </properties>
+    </persistence-unit>
+</persistence>
